@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
-import Categories from "../components/Categories";
-import NewReleased from "../components/NewReleased";
-import FeaturedPlaylist from "../components/FeaturedPlaylist";
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
+import Categories from "../../components/Categories";
+import NewReleased from "../../components/NewReleased";
+import FeaturedPlaylist from "../../components/FeaturedPlaylist";
+import Navbar from "../../components/Navbar";
+import Sidebar from "../../components/Sidebar";
+import "./index.css";
 
 const Home = () => {
   const [activeSection, setActiveSection] = useState(
-    localStorage.getItem("activeSection") || "featured"
+    localStorage.getItem("activeSection") || "featured",
   );
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    // Save current section in localStorage whenever it changes
     localStorage.setItem("activeSection", activeSection);
   }, [activeSection]);
 
@@ -28,22 +28,23 @@ const Home = () => {
     return () => {
       window.removeEventListener("show-categories", showCategoriesHandler);
       window.removeEventListener("show-new-releases", showNewReleasedHandler);
-      window.removeEventListener("show-home-playlists", showHomePlaylistsHandler);
+      window.removeEventListener(
+        "show-home-playlists",
+        showHomePlaylistsHandler,
+      );
     };
   }, []);
 
   return (
-    <div className="flex bg-black min-h-screen">
+    <div className="home-container">
       <Sidebar />
 
-      <div className="flex-1 flex flex-col">
+      <div className="home-content">
         <Navbar onSearch={setSearch} />
 
-        <div className="p-6 pt-24 md:pt-6">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-3xl font-bold text-white mt-3 md:ml-64 md:mt-10">
-              Welcome to Spotify Remix
-            </h2>
+        <div className="home-main">
+          <div className="home-header">
+            <h2 className="home-title">Welcome to Spotify Remix</h2>
           </div>
 
           {activeSection === "categories" ? (

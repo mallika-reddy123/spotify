@@ -1,6 +1,6 @@
 import React, { createContext, useState } from "react";
 
-export const LikedContext = createContext();
+const LikedContext = createContext();
 
 const LikedProvider = ({ children }) => {
   const [likedTracks, setLikedTracks] = useState(() => {
@@ -26,10 +26,13 @@ const LikedProvider = ({ children }) => {
   };
 
   return (
-    <LikedContext.Provider value={{ likedTracks, addLikedTrack, removeLikedTrack }}>
+    <LikedContext.Provider
+      value={{ likedTracks, addLikedTrack, removeLikedTrack }}
+    >
       {children}
     </LikedContext.Provider>
   );
 };
 
+export { LikedContext };
 export default LikedProvider;

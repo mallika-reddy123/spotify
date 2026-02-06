@@ -1,11 +1,11 @@
-import  { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect } from "react";
 import cookie from "js-cookie";
 
-export const AuthContext = createContext();
+const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [initializing, setInitializing] = useState(true); 
+  const [initializing, setInitializing] = useState(true);
 
   useEffect(() => {
     try {
@@ -14,7 +14,7 @@ const AuthProvider = ({ children }) => {
       if (token && savedUser) {
         setUser(savedUser);
       }
-    } catch (err) {
+    } catch {
       // handle error if needed
     } finally {
       setInitializing(false);
@@ -40,4 +40,5 @@ const AuthProvider = ({ children }) => {
   );
 };
 
+export { AuthContext };
 export default AuthProvider;

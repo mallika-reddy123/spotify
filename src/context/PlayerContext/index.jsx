@@ -1,6 +1,6 @@
 import React, { createContext, useState, useCallback } from "react";
 
-export const PlayerContext = createContext();
+const PlayerContext = createContext();
 
 const PlayerProvider = ({ children }) => {
   const [currentTrack, setCurrentTrack] = useState(null);
@@ -15,7 +15,7 @@ const PlayerProvider = ({ children }) => {
   const playTrack = useCallback((track, tracks = []) => {
     setCurrentTrack(track);
     setTrackList(tracks);
-    setTrackIndex(tracks.findIndex(t => t.id === track.id));
+    setTrackIndex(tracks.findIndex((t) => t.id === track.id));
     setIsPlaying(true);
     setCurrentTime(0);
   }, []);
@@ -27,7 +27,7 @@ const PlayerProvider = ({ children }) => {
   // Next/previous track
   const next = useCallback(() => {
     if (trackList.length > 0 && trackIndex < trackList.length - 1) {
-      setTrackIndex(idx => {
+      setTrackIndex((idx) => {
         const nextIdx = idx + 1;
         setCurrentTrack(trackList[nextIdx]);
         setCurrentTime(0);
@@ -39,7 +39,7 @@ const PlayerProvider = ({ children }) => {
 
   const prev = useCallback(() => {
     if (trackList.length > 0 && trackIndex > 0) {
-      setTrackIndex(idx => {
+      setTrackIndex((idx) => {
         const prevIdx = idx - 1;
         setCurrentTrack(trackList[prevIdx]);
         setCurrentTime(0);
@@ -75,7 +75,10 @@ const PlayerProvider = ({ children }) => {
     trackIndex,
   };
 
-  return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;
+  return (
+    <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>
+  );
 };
 
+export { PlayerContext };
 export default PlayerProvider;
